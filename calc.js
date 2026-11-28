@@ -17,7 +17,18 @@ var UI={
  chosen:t('Elegido en la web','Selected on the website','Выбрано на сайте'),
  approx:t('Estimación web','Web estimate','Оценка на сайте')
 };
-var INFO={wifi:{
+var INFO={ev:{
+ h:t('Qué incluye la instalación','What the installation includes','Что входит в установку'),
+ how:t('Precio cerrado por WhatsApp antes de empezar: envíame fotos del cuadro, del contador y del lugar del cargador. Si prefieres que vaya a verlo, la visita cuesta 80 € + IVA la primera hora.','Fixed price on WhatsApp before we start: send photos of your panel, meter and the charger spot. If you prefer a visit, it is €80 + VAT for the first hour.','Твёрдая цена в WhatsApp до начала работ: пришлите фото щита, счётчика и места под зарядку. Если удобнее с визитом, он стоит 80 € + IVA за первый час.'),
+ items:[
+ [t('Revisión previa','Initial check','Предварительный осмотр'),t('Cuadro eléctrico, potencia contratada y recorrido del cable, en visita o con fotos','Panel, contracted power and cable route, on site or from photos','Щит, подключённая мощность и трасса кабеля: на месте или по фото')],
+ [t('Línea dedicada','Dedicated line','Отдельная линия'),t('Cable dimensionado a la distancia y a la corriente de carga, desde el cuadro hasta el cargador','Cable sized for the distance and charging current, from the panel to the charger','Кабель под расстояние и ток зарядки, от щита до зарядки')],
+ [t('Protecciones exclusivas','Dedicated protection','Отдельная защита'),t('Magnetotérmico y diferencial de 30 mA tipo A o superinmunizado (HI) para el punto de recarga, según ITC-BT-52. Un diferencial tipo AC no es válido para cargar un coche eléctrico','Circuit breaker and 30 mA type A or HI RCD for the charge point, per ITC-BT-52. A type AC RCD is not valid for EV charging','Автомат и УЗО 30 мА типа A или HI на точку зарядки, по ITC-BT-52. УЗО типа AC для зарядки электромобиля не подходит')],
+ [t('Cargador monofásico o trifásico','Single- or three-phase charger','Однофазная или трёхфазная зарядка'),t('Montamos el que ya tienes o el que te recomendemos, de 7,4 kW (monofásico) a 22 kW (trifásico)','We fit the one you already have or one we recommend, from 7.4 kW (single-phase) to 22 kW (three-phase)','Ставим вашу зарядку или подберём подходящую: от 7,4 кВт (одна фаза) до 22 кВт (три фазы)')],
+ [t('Garaje comunitario','Community garage','Общий гараж'),t('Puedes instalarlo en tu plaza sin aprobación de la junta (Ley de Propiedad Horizontal, art. 17.5); solo hay que comunicarlo antes a la comunidad. Te ayudo con los datos técnicos','You can install it in your space without the board approving it (Spanish Horizontal Property Law, art. 17.5); the community only needs to be notified first. I help with the technical details','В вашем гаражном месте можно ставить без одобрения собрания (закон о собственности, ст. 17.5): нужно только заранее уведомить сообщество. Помогу с техническими данными')],
+ [t('Puesta en marcha','Commissioning','Запуск'),t('Ajuste de la corriente de carga, prueba con tu coche, documentación de la instalación y explicación de cómo usarla. Normalmente en una jornada','Charging current set, tested with your car, installation documents and a walkthrough. Usually done in one day','Настройка тока зарядки, проверка с вашим авто, документы и объяснение, как пользоваться. Обычно за один день')]
+ ]},
+wifi:{
  h:t('Qué instalamos','What we install','Что устанавливаем'),
  how:t('Antes de instalar revisamos la cobertura y proponemos dónde colocar cada equipo. La velocidad real depende de tu conexión a internet y de la vivienda.','Before installing we check coverage and suggest where each unit should go. Real speed depends on your internet connection and your property.','Перед установкой проверяем покрытие и предлагаем, где разместить каждое устройство. Реальная скорость зависит от вашего интернета и дома.'),
  items:[
@@ -86,7 +97,7 @@ cards.forEach(function(d){
   var h=document.createElement('h4');h.textContent=tx(inf.h);ib.appendChild(h);
   var ul=document.createElement('ul');inf.items.forEach(function(it){var li=document.createElement('li');var b=document.createElement('b');b.textContent=tx(it[0]);
    if(it[2]){li.className='has-img'+(Array.isArray(it[2])?' multi':'');var th=document.createElement('div');th.className='thumbs';[].concat(it[2]).forEach(function(src){var im=document.createElement('img');im.src=BASE+src;im.alt='';im.width=88;im.height=88;im.loading='lazy';th.appendChild(im);});li.appendChild(th);var dv=document.createElement('div');dv.appendChild(b);var sp=document.createElement('span');sp.textContent=tx(it[1]);dv.appendChild(sp);li.appendChild(dv);}
-   else{li.appendChild(b);li.appendChild(document.createTextNode(' — '+tx(it[1])));}
+   else{li.appendChild(b);var d0=tx(it[1]);if(d0.length>1&&d0.charAt(1)===d0.charAt(1).toLowerCase()&&d0.charAt(0)!==d0.charAt(0).toLowerCase())d0=d0.charAt(0).toLowerCase()+d0.slice(1);li.appendChild(document.createTextNode(' — '+d0));}
    ul.appendChild(li);});ib.appendChild(ul);
   var p=document.createElement('p');p.textContent=tx(inf.how);ib.appendChild(p);body.appendChild(ib);}
  (INFO_ONLY?[]:svc.fields).forEach(function(f,i){
