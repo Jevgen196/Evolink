@@ -155,3 +155,14 @@ a.lang-tag.on{border-color:var(--accent);color:var(--text);cursor:default}
 .calc-body>.calc-info:only-child{border-bottom:0;padding-bottom:0}
 .calc-info li.has-img{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.calc-info li.has-img img{width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.calc-info li.has-img b{display:block;margin-bottom:2px}
 .calc-info .thumbs{display:flex;gap:6px}@media(max-width:520px){.calc-info li.has-img.multi{grid-template-columns:1fr}.calc-info li.has-img:not(.multi){grid-template-columns:88px 1fr}}
+
+.ev-calc{display:grid;gap:12px}.ev-calc h4{font-size:.95rem;margin:0}
+.ev-sel{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;min-height:44px}
+.ev-sel:disabled{opacity:.5;cursor:not-allowed}.ev-sel:focus-visible,.ev-opt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ev-sel img{border-radius:6px;flex:none}.ev-sel .ev-t{flex:1;min-width:0}.ev-sel .ev-ph{color:var(--dim)}.ev-sel b{color:var(--accent);flex:none}.ev-c{font-style:normal;color:var(--dim);flex:none}
+.ev-list{display:grid;gap:6px;max-height:340px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.ev-list[hidden]{display:none}
+.ev-opt{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;width:100%;padding:6px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.ev-opt:hover,.ev-opt[aria-selected=true]{background:rgba(25,230,238,.08);border-color:var(--accent)}
+.ev-opt img{border-radius:8px;border:1px solid var(--line)}.ev-m{display:grid;gap:2px;min-width:0}.ev-m b{font-size:.92rem}.ev-m small{color:var(--dim);font-size:.8rem;line-height:1.35}.ev-opt strong{color:var(--accent);white-space:nowrap}
+.ev-sum{display:grid;gap:6px;margin:0 0 4px;font-size:.9rem;color:var(--dim)}.ev-sum div{display:flex;justify-content:space-between;gap:12px}.ev-sum dt,.ev-sum dd{margin:0}.ev-sum dd{color:var(--text)}
+@media(max-width:520px){.ev-opt{grid-template-columns:48px 1fr}.ev-opt img{width:48px;height:48px}.ev-opt strong{grid-column:2}}

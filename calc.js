@@ -5,6 +5,19 @@ var L=(document.documentElement.lang||'es').slice(0,2); if(!{es:1,en:1,ru:1}[L])
 var t=function(es,en,ru){return {es:es,en:en,ru:ru};};
 var qty=function(max,unit){var o=[];for(var i=0;i<=max;i++)o.push({n:String(i),p:i*unit});return o;};
 var UI={
+ evsum:t('Más información y precio','More info and price','Подробнее и расчёт цены'),
+ evh:t('Calcula el precio de tu cargador','Estimate your charger price','Рассчитайте цену зарядки'),
+ evph:t('Alimentación','Supply','Питание'),
+ ev1:t('Monofásica (230 V)','Single-phase (230 V)','Однофазная (230 В)'),
+ ev3:t('Trifásica (400 V)','Three-phase (400 V)','Трёхфазная (400 В)'),
+ evkw:t('Potencia del cargador','Charger power','Мощность зарядки'),
+ evmodel:t('Marca y modelo','Brand and model','Марка и модель'),
+ evpick:t('Elige marca y modelo…','Choose brand and model…','Выберите марку и модель…'),
+ evcharger:t('Cargador','Charger','Зарядка'),
+ evinst:t('Instalación y puesta en marcha','Installation and commissioning','Монтаж и запуск'),
+ evtotal:t('Total estimado','Estimated total','Итого (оценка)'),
+ evvat:t('IVA incluido','VAT included','с IVA'),
+ evnote:t('Orientativo: instalación estándar. El precio final (distancia al cuadro, garaje comunitario, protecciones) lo confirmo por escrito antes de empezar. Si no sabes si tu instalación es monofásica o trifásica, lo comprobamos por WhatsApp.','Approximate: standard installation. I confirm the final price (distance to the panel, community garage, protections) in writing before starting. Not sure whether your supply is single or three-phase? We can check on WhatsApp.','Ориентировочно: стандартный монтаж. Итоговую цену (расстояние до щита, общий гараж, защиты) подтверждаю письменно до начала работ. Не знаете, однофазное у вас питание или трёхфазное? Проверим в WhatsApp.'),
  summary:t('Calcular precio','Estimate price','Рассчитать цену'),
  moreinfo:t('Más información','More info','Подробнее'),
  choose:t('Elige…','Choose…','Выберите…'),
@@ -51,6 +64,19 @@ shelly:{
  ['Shelly Flood',t('Sensor de inundación','Flood sensor','Датчик протечки')],
  [t('Sensores','Sensors','Датчики'),t('Puertas, movimiento, temperatura','Doors, motion, temperature','Двери, движение, температура')]
  ]}};
+/* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
+var EV_LABOR=500;
+var EV=[
+ {id:'huawei-7',b:'Huawei',m:'WiFi',ph:1,kw:'7,4',g:'7–7,4 kW',p:427,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
+ {id:'evlink',b:'Schneider Electric',m:'EVlink Home',ph:1,kw:'7,4',g:'7–7,4 kW',p:473,d:t('Manguera 5 m · IP55 · detección de fugas DC integrada','5 m cable · IP55 · built-in DC leakage detection','Кабель 5 м · IP55 · встроенный контроль утечки DC')},
+ {id:'scame-7',b:'Scame',m:'',ph:1,kw:'7',g:'7–7,4 kW',p:546,d:t('Manguera incluida · IP54 · enclavamiento mecánico','Cable included · IP54 · mechanical interlock','Кабель в комплекте · IP54 · механическая блокировка')},
+ {id:'policharger-7',b:'Policharger',m:'ON-T',ph:1,kw:'7,4',g:'7–7,4 kW',p:599,d:t('Manguera 5 m · IP65 · tarjeta RFID · balanceo dinámico','5 m cable · IP65 · RFID card · dynamic load balancing','Кабель 5 м · IP65 · RFID-карта · динамическая балансировка')},
+ {id:'schneider-charge',b:'Schneider Electric',m:'Charge',ph:1,kw:'7,4',g:'7–7,4 kW',p:698,d:t('Manguera 5 m · app · gestión de carga y excedentes solares','5 m cable · app · load management and solar surplus','Кабель 5 м · приложение · контроль нагрузки и солнечные излишки')},
+ {id:'simon-7',b:'Simon',m:'',ph:1,kw:'7,4',g:'7–7,4 kW',p:919,d:t('Manguera 5 m · incluye protecciones y balanceo de potencia','5 m cable · protections and power balancing included','Кабель 5 м · защиты и балансировка мощности в комплекте')},
+ {id:'proxe-7',b:'Proxe',m:'',ph:1,kw:'7',g:'7–7,4 kW',p:368,d:t('Manguera incluida · app · fin de serie (stock limitado)','Cable included · app · end of series (limited stock)','Кабель в комплекте · приложение · распродажа остатков')},
+ {id:'huawei-22',b:'Huawei',m:'WiFi',ph:3,kw:'22',g:'22 kW',p:474,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
+ {id:'policharger-22',b:'Policharger',m:'ON-T23',ph:3,kw:'22',g:'22 kW',p:725,d:t('Manguera 5 m · IP65 · tarjeta RFID · balanceo dinámico','5 m cable · IP65 · RFID card · dynamic load balancing','Кабель 5 м · IP65 · RFID-карта · динамическая балансировка')},
+];
 var INFO_ONLY=true; /* true: show only the info block (no prices/calculator) */
 var S=[
 {id:'shelly',fields:[
@@ -85,12 +111,61 @@ var S=[
 ];
 var tx=function(x){return typeof x==='string'?x:x[L];};
 var fmt=function(n){return new Intl.NumberFormat(L==='es'?'es-ES':L==='ru'?'ru-RU':'en-GB').format(n);};
+
+function buildEv(body){
+ var box=document.createElement('div');box.className='ev-calc';
+ var h=document.createElement('h4');h.textContent=tx(UI.evh);box.appendChild(h);
+ var row=function(label){var l=document.createElement('label');l.className='calc-row';var sp=document.createElement('span');sp.textContent=tx(label);l.appendChild(sp);return l;};
+ var opt=function(sel,v,txt){var o=document.createElement('option');o.value=v;o.textContent=txt;sel.appendChild(o);};
+ var rP=row(UI.evph),sP=document.createElement('select');opt(sP,'',tx(UI.choose));opt(sP,'1',tx(UI.ev1));opt(sP,'3',tx(UI.ev3));rP.appendChild(sP);box.appendChild(rP);
+ var rK=row(UI.evkw),sK=document.createElement('select');sK.disabled=true;opt(sK,'',tx(UI.choose));rK.appendChild(sK);box.appendChild(rK);
+ var lab=document.createElement('div');lab.className='calc-row';var ls=document.createElement('span');ls.textContent=tx(UI.evmodel);lab.appendChild(ls);
+ var btn=document.createElement('button');btn.type='button';btn.className='ev-sel';btn.disabled=true;btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');lab.appendChild(btn);
+ var list=document.createElement('div');list.className='ev-list';list.setAttribute('role','listbox');list.hidden=true;lab.appendChild(list);box.appendChild(lab);
+ var out=document.createElement('div');out.className='calc-out';box.appendChild(out);
+ var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
+ body.appendChild(box);
+ var cur=null;
+ var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+'.svg';im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
+ var KW=L==='ru'?'кВт':'kW';var title=function(e){return e.b+(e.m?' '+e.m:'')+' · '+e.kw+' '+KW;};
+ var paint=function(){btn.innerHTML='';
+  if(cur){btn.appendChild(thumb(cur,40));var s1=document.createElement('span');s1.className='ev-t';s1.textContent=title(cur);btn.appendChild(s1);var s2=document.createElement('b');s2.textContent=fmt(cur.p)+' €';btn.appendChild(s2);}
+  else{var s0=document.createElement('span');s0.className='ev-t ev-ph';s0.textContent=tx(UI.evpick);btn.appendChild(s0);}
+  var c=document.createElement('i');c.className='ev-c';c.setAttribute('aria-hidden','true');c.textContent='▾';btn.appendChild(c);};
+ var close=function(){list.hidden=true;btn.setAttribute('aria-expanded','false');};
+ var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){return a.p-b.p;});};
+ var upd=function(){
+  if(!cur){out.innerHTML='<div class="calc-empty">'+tx(UI.empty)+'</div>';return;}
+  var total=cur.p+EV_LABOR;
+  var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur)];
+  var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
+  var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
+  out.innerHTML='<dl class="ev-sum"><div><dt>'+tx(UI.evcharger)+'</dt><dd>'+fmt(cur.p)+' €</dd></div><div><dt>'+tx(UI.evinst)+'</dt><dd>'+fmt(EV_LABOR)+' €</dd></div></dl>'
+   +'<div class="calc-total"><span>'+tx(UI.evtotal)+'</span><strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong></div>'
+   +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
+ var build=function(){list.innerHTML='';items().forEach(function(e){
+   var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
+   o.appendChild(thumb(e,56));var m=document.createElement('span');m.className='ev-m';var a=document.createElement('b');a.textContent=title(e);var d=document.createElement('small');d.textContent=tx(e.d);m.appendChild(a);m.appendChild(d);o.appendChild(m);
+   var pr=document.createElement('strong');pr.textContent=fmt(e.p)+' €';o.appendChild(pr);
+   o.addEventListener('click',function(){cur=e;paint();close();upd();btn.focus();});list.appendChild(o);});};
+ sP.addEventListener('change',function(){cur=null;close();sK.innerHTML='';opt(sK,'',tx(UI.choose));
+  if(!sP.value){sK.disabled=true;btn.disabled=true;paint();upd();return;}
+  var g=[];EV.forEach(function(e){if(String(e.ph)===sP.value&&g.indexOf(e.g)<0)g.push(e.g);});
+  g.forEach(function(x){opt(sK,x,x.replace('kW',KW));});sK.disabled=false;
+  if(g.length===1){sK.value=g[0];btn.disabled=false;build();}else{btn.disabled=true;}
+  paint();upd();});
+ sK.addEventListener('change',function(){cur=null;close();btn.disabled=!sK.value;if(sK.value)build();paint();upd();});
+ btn.addEventListener('click',function(){var o=list.hidden;list.hidden=!o;btn.setAttribute('aria-expanded',String(o));});
+ box.addEventListener('keydown',function(e){if(e.key==='Escape'&&!list.hidden){close();btn.focus();}});
+ document.addEventListener('click',function(e){if(!lab.contains(e.target))close();});
+ paint();upd();
+}
 var cards=document.querySelectorAll('details.calc[data-svc]');
 cards.forEach(function(d){var box=d.closest('.service');if(!box)return;box.classList.add('has-calc');
  box.addEventListener('click',function(e){if(e.target.closest('summary,a,select,label,.calc-body'))return;d.open=!d.open;});});
 cards.forEach(function(d){
  var svc=S.filter(function(s){return s.id===d.dataset.svc;})[0]; if(!svc)return;
- d.querySelector('summary').textContent=tx(INFO_ONLY?UI.moreinfo:UI.summary);
+ d.querySelector('summary').textContent=tx(svc.id==='ev'?UI.evsum:(INFO_ONLY?UI.moreinfo:UI.summary));
  var body=d.querySelector('.calc-body'), sels=[];
  var inf=INFO[svc.id];
  if(inf){var ib=document.createElement('div');ib.className='calc-info';
@@ -100,6 +175,7 @@ cards.forEach(function(d){
    else{li.appendChild(b);var d0=tx(it[1]);if(d0.length>1&&d0.charAt(1)===d0.charAt(1).toLowerCase()&&d0.charAt(0)!==d0.charAt(0).toLowerCase())d0=d0.charAt(0).toLowerCase()+d0.slice(1);li.appendChild(document.createTextNode(' — '+d0));}
    ul.appendChild(li);});ib.appendChild(ul);
   var p=document.createElement('p');p.textContent=tx(inf.how);ib.appendChild(p);body.appendChild(ib);}
+ if(svc.id==='ev'){buildEv(body);return;}
  (INFO_ONLY?[]:svc.fields).forEach(function(f,i){
   var lab=document.createElement('label'); lab.className='calc-row';
   var sp=document.createElement('span'); sp.textContent=tx(f.l); lab.appendChild(sp);
