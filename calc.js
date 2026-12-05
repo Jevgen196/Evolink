@@ -20,6 +20,7 @@ var UI={
  evopt:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),
  evmeter:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS'),
  evfrom:t('desde','from','от'),
+ evrun:t('El precio incluye la línea de cable hasta 5 m, desde el cargador hasta la conexión en el contador o el cuadro general.','The price includes up to 5 m of cable run, from the charger to the connection at the meter or main panel.','В цену входит трасса кабеля до 5 м: от зарядки до подключения у счётчика или главного щитка.'),
  evexact:t('Elige marca y modelo para ver el precio exacto.','Choose brand and model to see the exact price.','Выберите марку и модель, чтобы увидеть точную цену.'),
  evvat:t('IVA incluido','VAT included','с IVA'),
  evnovat:t('sin IVA','excl. VAT','без IVA'),
@@ -146,7 +147,7 @@ function buildEv(body){
   if(!cur){
    if(sP.value){var mn=Math.min.apply(null,EV.filter(function(e){return String(e.ph)===sP.value;}).map(function(e){return e.p;}))+EV_LABOR;
     pr.innerHTML='<small class="ev-from">'+tx(UI.evfrom)+'</small><strong>≈ '+fmt(mn)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(mn)+'</em>';
-    out.innerHTML='<div class="calc-empty">'+tx(UI.evexact)+'</div>';}
+    out.innerHTML='<div class="calc-empty">'+tx(UI.evexact)+'</div><p class="ev-note">'+tx(UI.evrun)+'</p>';}
    else{pr.innerHTML='';out.innerHTML='<div class="calc-empty">'+tx(UI.empty)+'</div>';}
    return;}
   var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=cur.p+EV_LABOR+ox;
@@ -154,7 +155,7 @@ function buildEv(body){
   var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   pr.innerHTML='<strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em>';
-  out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(UI.evmeter):'')+' + '+tx(UI.evinst)+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+'</span></label>':'')
+  out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(UI.evmeter):'')+' + '+tx(UI.evinst)+'</p><p class="ev-note">'+tx(UI.evrun)+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+'</span></label>':'')
    +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
  var build=function(){list.innerHTML='';items().forEach(function(e){
    var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
