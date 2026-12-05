@@ -137,7 +137,7 @@ function buildEv(body){
  var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
  body.appendChild(box);
  var cur=null,optOn=false;
- var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+'.svg';im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
+ var PHOTO=['schneider-charge','policharger-7','policharger-22','simon-7','v2c-7','v2c-22'];var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+(PHOTO.indexOf(e.id)>-1?'.webp':'.svg');im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
  var KW=L==='ru'?'кВт':'kW';var title=function(e){return e.b+(e.m?' '+e.m:'')+' · '+e.kw+' '+KW;};
  var paint=function(){btn.innerHTML='';
   if(cur){btn.appendChild(thumb(cur,40));var s1=document.createElement('span');s1.className='ev-t';s1.textContent=title(cur);btn.appendChild(s1);var s2=document.createElement('b');s2.textContent=fmt(cur.p)+' €';btn.appendChild(s2);}
