@@ -7,7 +7,7 @@ var qty=function(max,unit){var o=[];for(var i=0;i<=max;i++)o.push({n:String(i),p
 var UI={
  evsum:t('Más información y precio','More info and price','Подробнее и расчёт цены'),
  evh:t('Calcula el precio de tu cargador','Estimate your charger price','Рассчитайте цену зарядки'),
- evph:t('Alimentación','Supply','Питание'),
+ evph:t('Conexión a la red','Grid connection','Подключение к сети'),
  ev1:t('Monofásica (230 V)','Single-phase (230 V)','Однофазная (230 В)'),
  ev3:t('Trifásica (400 V)','Three-phase (400 V)','Трёхфазная (400 В)'),
  evkw:t('Potencia del cargador','Charger power','Мощность зарядки'),
