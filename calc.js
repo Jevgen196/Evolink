@@ -73,8 +73,11 @@ shelly:{
  [t('Sensores','Sensors','Датчики'),t('Puertas, movimiento, temperatura','Doors, motion, temperature','Двери, движение, температура')]
  ]}};
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
-var EV_LABOR=500;
 var EV_RUN=[{m:10,x:{1:90,3:115}},{m:20,x:{1:120,3:150}},{m:40,x:{1:290,3:270}},{m:60,x:{1:425,3:395}}];
+var EV_BUY={'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
+var EV_PROT={1:128.58,3:380.43};
+var EV_NET={1:[400,400,450,450],3:[500,500,550,550]};
+var evPrice=function(e,i){var b=EV_BUY[e.id],ph=e.ph;var cost=b[0]+(b[1]?0:EV_PROT[ph])+EV_RUN[i].x[ph];return Math.ceil((cost+EV_NET[ph][i]/0.8*1.21)/10-1e-9)*10;};
 var EV=[
  {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98},d:t('Manguera 5 m · conexión sencilla a inversores Fox ESS · app FoxSwitch · IP55 apto exterior','5 m cable · easy connection to Fox ESS inverters · FoxSwitch app · IP55 outdoor-ready','Кабель 5 м · лёгкое подключение к инверторам Fox ESS · приложение FoxSwitch · IP55 для установки на улице')},
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · se conecta a inversores Huawei, Fronius, SMA y más · hecho en España','5 m cable · built-in protections · connects to Huawei, Fronius, SMA and other inverters · made in Spain','Кабель 5 м · защиты встроены · подключается к инверторам Huawei, Fronius, SMA и другим · сделано в Испании')},
@@ -151,12 +154,12 @@ function buildEv(body){
  var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){return a.p-b.p;});};
  var upd=function(){
   if(!cur){
-   if(sP.value){var mn=Math.min.apply(null,EV.filter(function(e){return String(e.ph)===sP.value;}).map(function(e){return e.p;}))+EV_LABOR+extra(sP.value);
+   if(sP.value){var mn=Math.min.apply(null,EV.filter(function(e){return String(e.ph)===sP.value;}).map(function(e){return evPrice(e,+sD.value);}));
     pr.innerHTML='<small class="ev-from">'+tx(UI.evfrom)+'</small><strong>≈ '+fmt(mn)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(mn)+'</em>';
     out.innerHTML='<div class="calc-empty">'+tx(UI.evexact)+'</div><p class="ev-note">'+runTxt()+'</p>';}
    else{pr.innerHTML='';out.innerHTML='<div class="calc-empty">'+tx(UI.empty)+'</div>';}
    return;}
-  var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=cur.p+EV_LABOR+ox+extra(cur.ph);
+  var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=evPrice(cur,+sD.value)+ox;
   var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur),tx(UI.evdist)+': '+dl(+sD.value)];if(ox)lines.push(tx(UI.evmeter));
   var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
