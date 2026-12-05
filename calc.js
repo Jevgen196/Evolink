@@ -157,12 +157,11 @@ function buildEv(body){
   var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   pr.innerHTML='<strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em>';
-  out.innerHTML='<dl class="ev-sum"><div><dt>'+tx(UI.evcharger)+'</dt><dd>'+fmt(cur.p)+' €</dd></div>'+(ox?'<div><dt>'+tx(UI.evmeter)+'</dt><dd>'+fmt(ox)+' €</dd></div>':'')+'<div><dt>'+tx(UI.evinst)+'</dt><dd>'+fmt(EV_LABOR)+' €</dd></div></dl>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+' (+'+fmt(cur.opt.p)+' €)</span></label>':'')
+  out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(UI.evmeter):'')+' + '+tx(UI.evinst)+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+'</span></label>':'')
    +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
  var build=function(){list.innerHTML='';items().forEach(function(e){
    var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
    o.appendChild(thumb(e,56));var m=document.createElement('span');m.className='ev-m';var a=document.createElement('b');a.textContent=title(e);var d=document.createElement('small');d.textContent=tx(e.d);m.appendChild(a);m.appendChild(d);o.appendChild(m);
-   var pr=document.createElement('span');pr.className='ev-p';var ps=document.createElement('strong');ps.textContent=fmt(e.p)+' €';var pn=document.createElement('small');pn.textContent=net(e.p);pr.appendChild(ps);pr.appendChild(pn);o.appendChild(pr);
    o.addEventListener('click',function(){cur=e;optOn=false;paint();close();upd();btn.focus();});list.appendChild(o);});};
  out.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='evopt'){optOn=ev.target.checked;upd();}});
  sP.addEventListener('change',function(){cur=null;optOn=false;close();sK.innerHTML='';opt(sK,'',tx(UI.choose));
