@@ -77,12 +77,9 @@ var EV=[
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · WiFi/Bluetooth · integración con inversores solares','5 m cable · built-in protections · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · защиты встроены · WiFi/Bluetooth · интеграция с солнечными инверторами')},
  {id:'v2c-22',b:'V2C',m:'Trydan',ph:3,kw:'22',g:'22 kW',p:984,d:t('Manguera 5 m · incluye cuadro de protecciones 40A · WiFi/Bluetooth · integración con inversores solares','5 m cable · 40A protection board included · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · щиток защит 40A в комплекте · WiFi/Bluetooth · интеграция с солнечными инверторами')},
  {id:'huawei-7',b:'Huawei',m:'WiFi',ph:1,kw:'7,4',g:'7–7,4 kW',p:427,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
- {id:'evlink',b:'Schneider Electric',m:'EVlink Home',ph:1,kw:'7,4',g:'7–7,4 kW',p:473,d:t('Manguera 5 m · IP55 · detección de fugas DC integrada','5 m cable · IP55 · built-in DC leakage detection','Кабель 5 м · IP55 · встроенный контроль утечки DC')},
- {id:'scame-7',b:'Scame',m:'',ph:1,kw:'7',g:'7–7,4 kW',p:546,d:t('Manguera incluida · IP54 · enclavamiento mecánico','Cable included · IP54 · mechanical interlock','Кабель в комплекте · IP54 · механическая блокировка')},
  {id:'policharger-7',b:'Policharger',m:'ON-T',ph:1,kw:'7,4',g:'7–7,4 kW',p:599,d:t('Manguera 5 m · IP65 · tarjeta RFID · balanceo dinámico','5 m cable · IP65 · RFID card · dynamic load balancing','Кабель 5 м · IP65 · RFID-карта · динамическая балансировка')},
  {id:'schneider-charge',b:'Schneider Electric',m:'Charge',ph:1,kw:'7,4',g:'7–7,4 kW',p:698,d:t('Manguera 5 m · app · gestión de carga y excedentes solares','5 m cable · app · load management and solar surplus','Кабель 5 м · приложение · контроль нагрузки и солнечные излишки')},
  {id:'simon-7',b:'Simon',m:'',ph:1,kw:'7,4',g:'7–7,4 kW',p:919,d:t('Manguera 5 m · incluye protecciones y balanceo de potencia','5 m cable · protections and power balancing included','Кабель 5 м · защиты и балансировка мощности в комплекте')},
- {id:'proxe-7',b:'Proxe',m:'',ph:1,kw:'7',g:'7–7,4 kW',p:368,d:t('Manguera incluida · app · fin de serie (stock limitado)','Cable included · app · end of series (limited stock)','Кабель в комплекте · приложение · распродажа остатков')},
  {id:'huawei-22',b:'Huawei',m:'WiFi',ph:3,kw:'22',g:'22 kW',p:474,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
  {id:'policharger-22',b:'Policharger',m:'ON-T23',ph:3,kw:'22',g:'22 kW',p:725,d:t('Manguera 5 m · IP65 · tarjeta RFID · balanceo dinámico','5 m cable · IP65 · RFID card · dynamic load balancing','Кабель 5 м · IP65 · RFID-карта · динамическая балансировка')},
 ];
@@ -137,7 +134,7 @@ function buildEv(body){
  var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
  body.appendChild(box);
  var cur=null,optOn=false;
- var PHOTO=['schneider-charge','policharger-7','policharger-22','simon-7','v2c-7','v2c-22'];var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+(PHOTO.indexOf(e.id)>-1?'.webp':'.svg');im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
+ var PHOTO=['huawei-7','huawei-22','fox-l07p','schneider-charge','policharger-7','policharger-22','simon-7','v2c-7','v2c-22'];var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+(PHOTO.indexOf(e.id)>-1?'.webp':'.svg');im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
  var KW=L==='ru'?'кВт':'kW';var title=function(e){return e.b+(e.m?' '+e.m:'')+' · '+e.kw+' '+KW;};
  var paint=function(){btn.innerHTML='';
   if(cur){btn.appendChild(thumb(cur,40));var s1=document.createElement('span');s1.className='ev-t';s1.textContent=title(cur);btn.appendChild(s1);var s2=document.createElement('b');s2.textContent=fmt(cur.p)+' €';btn.appendChild(s2);}
