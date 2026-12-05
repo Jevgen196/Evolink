@@ -127,7 +127,7 @@ function buildEv(body){
  var row=function(label){var l=document.createElement('label');l.className='calc-row';var sp=document.createElement('span');sp.textContent=tx(label);l.appendChild(sp);return l;};
  var opt=function(sel,v,txt){var o=document.createElement('option');o.value=v;o.textContent=txt;sel.appendChild(o);};
  var rP=row(UI.evph),sP=document.createElement('select');opt(sP,'',tx(UI.choose));opt(sP,'1',tx(UI.ev1));opt(sP,'3',tx(UI.ev3));rP.appendChild(sP);box.appendChild(rP);
- var rK=row(UI.evkw),sK=document.createElement('select');sK.disabled=true;opt(sK,'',tx(UI.choose));rK.appendChild(sK);box.appendChild(rK);
+ var rK=row(UI.evkw),sK=document.createElement('select');sK.disabled=true;opt(sK,'',tx(UI.choose));rK.appendChild(sK);
  var lab=document.createElement('div');lab.className='calc-row';var ls=document.createElement('span');ls.textContent=tx(UI.evmodel);lab.appendChild(ls);
  var btn=document.createElement('button');btn.type='button';btn.className='ev-sel';btn.disabled=true;btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');lab.appendChild(btn);
  var list=document.createElement('div');list.className='ev-list';list.setAttribute('role','listbox');list.hidden=true;lab.appendChild(list);box.appendChild(lab);
