@@ -73,11 +73,11 @@ shelly:{
  [t('Sensores','Sensors','Датчики'),t('Puertas, movimiento, temperatura','Doors, motion, temperature','Двери, движение, температура')]
  ]}};
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
-var EV_RUN=[{m:10,x:{1:204.86,3:306.38}},{m:20,x:{1:261.7,3:392.35}},{m:40,x:{1:695.9,3:784.7}},{m:60,x:{1:1043.85,3:1177.05}}];
+var EV_RUN=[{m:10,c:{1:67.5,3:112.5},r:{1:137.36,3:193.88}},{m:20,c:{1:90.0,3:150.0},r:{1:171.7,3:242.35}},{m:40,c:{1:211.2,3:300.0},r:{1:484.7,3:484.7}},{m:60,c:{1:316.8,3:450.0},r:{1:727.05,3:727.05}}];
+var EV_MK={charger:1.05,mat:1.10,cable:2.20,work:500};
 var EV_BUY={'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
 var EV_PROT={1:128.58,3:380.43};
-var EV_NET={1:[400,400,450,450],3:[500,500,550,550]};
-var evPrice=function(e,i){var b=EV_BUY[e.id],ph=e.ph;var cost=b[0]+(b[1]?0:EV_PROT[ph])+EV_RUN[i].x[ph];return Math.ceil((cost+EV_NET[ph][i]/0.8*1.21)/10-1e-9)*10;};
+var evPrice=function(e,i){var b=EV_BUY[e.id],ph=e.ph,R=EV_RUN[i];var v=b[0]*EV_MK.charger+(b[1]?0:EV_PROT[ph]*EV_MK.mat)+R.r[ph]*EV_MK.mat+R.c[ph]*EV_MK.cable+EV_MK.work;return Math.ceil(v/10-1e-9)*10;};
 var EV=[
  {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98},d:t('Manguera 5 m · conexión sencilla a inversores Fox ESS · app FoxSwitch · IP55 apto exterior','5 m cable · easy connection to Fox ESS inverters · FoxSwitch app · IP55 outdoor-ready','Кабель 5 м · лёгкое подключение к инверторам Fox ESS · приложение FoxSwitch · IP55 для установки на улице')},
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · se conecta a inversores Huawei, Fronius, SMA y más · hecho en España','5 m cable · built-in protections · connects to Huawei, Fronius, SMA and other inverters · made in Spain','Кабель 5 м · защиты встроены · подключается к инверторам Huawei, Fronius, SMA и другим · сделано в Испании')},
@@ -138,7 +138,6 @@ function buildEv(body){
  var list=document.createElement('div');list.className='ev-list';list.setAttribute('role','listbox');list.hidden=true;lab.appendChild(list);box.appendChild(lab);
  var rD=row(UI.evdist),sD=document.createElement('select');var dl=function(i){var lo=i?EV_RUN[i-1].m:0;return lo+'–'+EV_RUN[i].m+' '+(L==='ru'?'м':'m');};
  EV_RUN.forEach(function(r,i){opt(sD,String(i),dl(i));});rD.appendChild(sD);box.appendChild(rD);
- var extra=function(ph){return EV_RUN[+sD.value].x[ph]||0;};
  var runTxt=function(){return tx(UI.evrun).replace('{n}',EV_RUN[+sD.value].m);};
  var out=document.createElement('div');out.className='calc-out';box.appendChild(out);
  var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
