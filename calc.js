@@ -67,6 +67,8 @@ shelly:{
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
 var EV_LABOR=500;
 var EV=[
+ {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · WiFi/Bluetooth · integración con inversores solares','5 m cable · built-in protections · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · защиты встроены · WiFi/Bluetooth · интеграция с солнечными инверторами')},
+ {id:'v2c-22',b:'V2C',m:'Trydan',ph:3,kw:'22',g:'22 kW',p:984,d:t('Manguera 5 m · incluye cuadro de protecciones 40A · WiFi/Bluetooth · integración con inversores solares','5 m cable · 40A protection board included · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · щиток защит 40A в комплекте · WiFi/Bluetooth · интеграция с солнечными инверторами')},
  {id:'huawei-7',b:'Huawei',m:'WiFi',ph:1,kw:'7,4',g:'7–7,4 kW',p:427,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
  {id:'evlink',b:'Schneider Electric',m:'EVlink Home',ph:1,kw:'7,4',g:'7–7,4 kW',p:473,d:t('Manguera 5 m · IP55 · detección de fugas DC integrada','5 m cable · IP55 · built-in DC leakage detection','Кабель 5 м · IP55 · встроенный контроль утечки DC')},
  {id:'scame-7',b:'Scame',m:'',ph:1,kw:'7',g:'7–7,4 kW',p:546,d:t('Manguera incluida · IP54 · enclavamiento mecánico','Cable included · IP54 · mechanical interlock','Кабель в комплекте · IP54 · механическая блокировка')},
