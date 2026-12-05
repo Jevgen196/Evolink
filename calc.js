@@ -22,6 +22,7 @@ var UI={
  evfrom:t('desde','from','от'),
  evrun:t('El precio incluye el cable y el tubo hasta {n} m, desde el cargador hasta la conexión en el contador o el cuadro general.','The price includes the cable and conduit up to {n} m, from the charger to the connection at the meter or main panel.','В цену включены кабель и труба до {n} м: от зарядки до подключения у счётчика или главного щитка.'),
  evdist:t('Distancia del cargador al cuadro o contador','Distance from charger to panel or meter','Расстояние от зарядки до щитка или счётчика'),
+ evmore:t('Más información sobre la instalación →','More about the installation →','Подробнее об установке →'),
  evexact:t('Elige marca y modelo para ver el precio exacto.','Choose brand and model to see the exact price.','Выберите марку и модель, чтобы увидеть точную цену.'),
  evvat:t('IVA incluido','VAT included','с IVA'),
  evnovat:t('sin IVA','excl. VAT','без IVA'),
@@ -190,7 +191,10 @@ cards.forEach(function(d){
  var svc=S.filter(function(s){return s.id===d.dataset.svc;})[0]; if(!svc)return;
  d.querySelector('summary').textContent=tx(svc.id==='ev'?UI.evsum:(INFO_ONLY?UI.moreinfo:UI.summary));
  var body=d.querySelector('.calc-body'), sels=[];
- if(svc.id==='ev')buildEv(body);
+ var pageMode=d.hasAttribute('data-page');
+ if(svc.id==='ev'){buildEv(body);
+  if(pageMode){d.open=true;return;}
+  var lk=document.createElement('a');lk.className='ev-more';lk.href=({es:'cargador-coche-electrico/',en:'ev-charger-installation/',ru:'ustanovka-zaryadki-elektromobilya/'})[L];lk.textContent=tx(UI.evmore);body.appendChild(lk);return;}
  var inf=INFO[svc.id];
  if(inf){var ib=document.createElement('div');ib.className='calc-info';
   var h=document.createElement('h4');h.textContent=tx(inf.h);ib.appendChild(h);

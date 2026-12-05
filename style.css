@@ -171,3 +171,7 @@ a.lang-tag.on{border-color:var(--accent);color:var(--text);cursor:default}
 .ev-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 16px}.ev-price{display:grid;justify-items:end;text-align:right;margin-left:auto;min-height:1px}.ev-price strong{font-size:1.5rem;line-height:1.1;color:var(--accent)}.ev-price strong small{font-size:.78rem;font-weight:500;color:var(--dim)}.ev-price em{font-style:normal;font-weight:600;font-size:.9rem;color:var(--dim)}.ev-from{font-size:.75rem;color:var(--dim);text-transform:lowercase}
 .ev-incl{margin:.6rem 0;color:var(--muted,#555);font-size:.92rem}
 .ev-note{margin:.4rem 0 .8rem;font-size:.85rem;color:var(--muted,#555)}
+
+.ev-more{justify-self:start;font-weight:600;color:var(--accent,#0a8a94);text-decoration:none}.ev-more:hover{text-decoration:underline}
+details.calc[data-page]>summary{display:none}
+#calculadora .calc-body{margin:0 auto}
