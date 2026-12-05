@@ -20,7 +20,7 @@ var UI={
  evopt:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),
  evmeter:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS'),
  evfrom:t('desde','from','от'),
- evrun:t('El precio incluye la línea de cable hasta {n} m, desde el cargador hasta la conexión en el contador o el cuadro general.','The price includes up to {n} m of cable run, from the charger to the connection at the meter or main panel.','В цену входит трасса кабеля до {n} м: от зарядки до подключения у счётчика или главного щитка.'),
+ evrun:t('El precio incluye el cable y el tubo hasta {n} m, desde el cargador hasta la conexión en el contador o el cuadro general.','The price includes the cable and conduit up to {n} m, from the charger to the connection at the meter or main panel.','В цену включены кабель и труба до {n} м: от зарядки до подключения у счётчика или главного щитка.'),
  evdist:t('Distancia del cargador al cuadro o contador','Distance from charger to panel or meter','Расстояние от зарядки до щитка или счётчика'),
  evexact:t('Elige marca y modelo para ver el precio exacto.','Choose brand and model to see the exact price.','Выберите марку и модель, чтобы увидеть точную цену.'),
  evvat:t('IVA incluido','VAT included','с IVA'),
@@ -74,7 +74,7 @@ shelly:{
  ]}};
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
 var EV_LABOR=500;
-var EV_RUN=[{m:5,x:{1:0,3:0}},{m:10,x:{1:40,3:65}},{m:20,x:{1:120,3:190}},{m:40,x:{1:345,3:410}},{m:60,x:{1:520,3:635}}];
+var EV_RUN=[{m:10,x:{1:90,3:115}},{m:20,x:{1:120,3:150}},{m:40,x:{1:270,3:270}},{m:60,x:{1:395,3:395}}];
 var EV=[
  {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98},d:t('Manguera 5 m · conexión sencilla a inversores Fox ESS · app FoxSwitch · IP55 apto exterior','5 m cable · easy connection to Fox ESS inverters · FoxSwitch app · IP55 outdoor-ready','Кабель 5 м · лёгкое подключение к инверторам Fox ESS · приложение FoxSwitch · IP55 для установки на улице')},
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · se conecta a inversores Huawei, Fronius, SMA y más · hecho en España','5 m cable · built-in protections · connects to Huawei, Fronius, SMA and other inverters · made in Spain','Кабель 5 м · защиты встроены · подключается к инверторам Huawei, Fronius, SMA и другим · сделано в Испании')},
