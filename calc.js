@@ -150,7 +150,7 @@ function buildEv(body){
   else{var s0=document.createElement('span');s0.className='ev-t ev-ph';s0.textContent=tx(UI.evpick);btn.appendChild(s0);}
   var c=document.createElement('i');c.className='ev-c';c.setAttribute('aria-hidden','true');c.textContent='▾';btn.appendChild(c);};
  var close=function(){list.hidden=true;btn.setAttribute('aria-expanded','false');};
- var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){return a.p-b.p;});};
+ var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){var o=function(e){return e.b==='Huawei'?0:e.b==='V2C'?1:2;};return o(a)-o(b)||a.p-b.p;});};
  var upd=function(){
   if(!cur){
    if(sP.value){var mn=Math.min.apply(null,EV.filter(function(e){return String(e.ph)===sP.value;}).map(function(e){return evPrice(e,+sD.value);}));
