@@ -16,6 +16,9 @@ var UI={
  evcharger:t('Cargador','Charger','Зарядка'),
  evinst:t('Instalación y puesta en marcha','Installation and commissioning','Монтаж и запуск'),
  evtotal:t('Total estimado','Estimated total','Итого (оценка)'),
+
+ evopt:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),
+ evmeter:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS'),
  evvat:t('IVA incluido','VAT included','с IVA'),
  evnovat:t('sin IVA','excl. VAT','без IVA'),
  evnote:t('Orientativo: instalación estándar. El precio final (distancia al cuadro, garaje comunitario, protecciones) lo confirmo por escrito antes de empezar. Si no sabes si tu instalación es monofásica o trifásica, lo comprobamos por WhatsApp.','Approximate: standard installation. I confirm the final price (distance to the panel, community garage, protections) in writing before starting. Not sure whether your supply is single or three-phase? We can check on WhatsApp.','Ориентировочно: стандартный монтаж. Итоговую цену (расстояние до щита, общий гараж, защиты) подтверждаю письменно до начала работ. Не знаете, однофазное у вас питание или трёхфазное? Проверим в WhatsApp.'),
@@ -68,6 +71,7 @@ shelly:{
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
 var EV_LABOR=500;
 var EV=[
+ {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98},d:t('Manguera 5 m · IP55 · WiFi, Ethernet y Bluetooth · se conecta con inversores Fox ESS','5 m cable · IP55 · WiFi, Ethernet and Bluetooth · works with Fox ESS inverters','Кабель 5 м · IP55 · WiFi, Ethernet и Bluetooth · работает с инверторами Fox ESS')},
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · WiFi/Bluetooth · integración con inversores solares','5 m cable · built-in protections · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · защиты встроены · WiFi/Bluetooth · интеграция с солнечными инверторами')},
  {id:'v2c-22',b:'V2C',m:'Trydan',ph:3,kw:'22',g:'22 kW',p:984,d:t('Manguera 5 m · incluye cuadro de protecciones 40A · WiFi/Bluetooth · integración con inversores solares','5 m cable · 40A protection board included · WiFi/Bluetooth · solar inverter integration','Кабель 5 м · щиток защит 40A в комплекте · WiFi/Bluetooth · интеграция с солнечными инверторами')},
  {id:'huawei-7',b:'Huawei',m:'WiFi',ph:1,kw:'7,4',g:'7–7,4 kW',p:427,d:t('WiFi · toma tipo 2, sin manguera incluida','WiFi · Type 2 socket, no cable included','WiFi · розетка Type 2, кабель не входит')},
@@ -130,7 +134,7 @@ function buildEv(body){
  var out=document.createElement('div');out.className='calc-out';box.appendChild(out);
  var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
  body.appendChild(box);
- var cur=null;
+ var cur=null,optOn=false;
  var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+'.svg';im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
  var KW=L==='ru'?'кВт':'kW';var title=function(e){return e.b+(e.m?' '+e.m:'')+' · '+e.kw+' '+KW;};
  var paint=function(){btn.innerHTML='';
@@ -141,19 +145,20 @@ function buildEv(body){
  var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){return a.p-b.p;});};
  var upd=function(){
   if(!cur){out.innerHTML='<div class="calc-empty">'+tx(UI.empty)+'</div>';return;}
-  var total=cur.p+EV_LABOR;
-  var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur)];
+  var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=cur.p+EV_LABOR+ox;
+  var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur)];if(ox)lines.push(tx(UI.evmeter));
   var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
-  out.innerHTML='<dl class="ev-sum"><div><dt>'+tx(UI.evcharger)+'</dt><dd>'+fmt(cur.p)+' €</dd></div><div><dt>'+tx(UI.evinst)+'</dt><dd>'+fmt(EV_LABOR)+' €</dd></div></dl>'
+  out.innerHTML='<dl class="ev-sum"><div><dt>'+tx(UI.evcharger)+'</dt><dd>'+fmt(cur.p)+' €</dd></div>'+(ox?'<div><dt>'+tx(UI.evmeter)+'</dt><dd>'+fmt(ox)+' €</dd></div>':'')+'<div><dt>'+tx(UI.evinst)+'</dt><dd>'+fmt(EV_LABOR)+' €</dd></div></dl>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+' (+'+fmt(cur.opt.p)+' €)</span></label>':'')
    +'<div class="calc-total ev-total"><span>'+tx(UI.evtotal)+'</span><div><strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em></div></div>'
    +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
  var build=function(){list.innerHTML='';items().forEach(function(e){
    var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
    o.appendChild(thumb(e,56));var m=document.createElement('span');m.className='ev-m';var a=document.createElement('b');a.textContent=title(e);var d=document.createElement('small');d.textContent=tx(e.d);m.appendChild(a);m.appendChild(d);o.appendChild(m);
    var pr=document.createElement('span');pr.className='ev-p';var ps=document.createElement('strong');ps.textContent=fmt(e.p)+' €';var pn=document.createElement('small');pn.textContent=net(e.p);pr.appendChild(ps);pr.appendChild(pn);o.appendChild(pr);
-   o.addEventListener('click',function(){cur=e;paint();close();upd();btn.focus();});list.appendChild(o);});};
- sP.addEventListener('change',function(){cur=null;close();sK.innerHTML='';opt(sK,'',tx(UI.choose));
+   o.addEventListener('click',function(){cur=e;optOn=false;paint();close();upd();btn.focus();});list.appendChild(o);});};
+ out.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='evopt'){optOn=ev.target.checked;upd();}});
+ sP.addEventListener('change',function(){cur=null;optOn=false;close();sK.innerHTML='';opt(sK,'',tx(UI.choose));
   if(!sP.value){sK.disabled=true;btn.disabled=true;paint();upd();return;}
   var g=[];EV.forEach(function(e){if(String(e.ph)===sP.value&&g.indexOf(e.g)<0)g.push(e.g);});
   g.forEach(function(x){opt(sK,x,x.replace('kW',KW));});sK.disabled=false;
