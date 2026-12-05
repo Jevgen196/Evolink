@@ -17,6 +17,7 @@ var UI={
  evinst:t('Instalación y puesta en marcha','Installation and commissioning','Монтаж и запуск'),
  evtotal:t('Total estimado','Estimated total','Итого (оценка)'),
  evvat:t('IVA incluido','VAT included','с IVA'),
+ evnovat:t('sin IVA','excl. VAT','без IVA'),
  evnote:t('Orientativo: instalación estándar. El precio final (distancia al cuadro, garaje comunitario, protecciones) lo confirmo por escrito antes de empezar. Si no sabes si tu instalación es monofásica o trifásica, lo comprobamos por WhatsApp.','Approximate: standard installation. I confirm the final price (distance to the panel, community garage, protections) in writing before starting. Not sure whether your supply is single or three-phase? We can check on WhatsApp.','Ориентировочно: стандартный монтаж. Итоговую цену (расстояние до щита, общий гараж, защиты) подтверждаю письменно до начала работ. Не знаете, однофазное у вас питание или трёхфазное? Проверим в WhatsApp.'),
  summary:t('Calcular precio','Estimate price','Рассчитать цену'),
  moreinfo:t('Más información','More info','Подробнее'),
@@ -112,6 +113,8 @@ var S=[
  ],extra:t('Llave en mano. Depende del tejado, la distancia al cuadro y la distribución: se confirma tras ver fotos o visitar.','Turnkey. Depends on roof, distance to the panel and layout: confirmed after photos or a visit.','Под ключ. Зависит от крыши, расстояния до щита и компоновки: уточняется по фото или после осмотра.'),name:t('Energía solar (PV)','Solar PV','Солнечная энергия (PV)')}
 ];
 var tx=function(x){return typeof x==='string'?x:x[L];};
+var fmt2=function(n){return new Intl.NumberFormat(L==='es'?'es-ES':L==='ru'?'ru-RU':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);};
+var net=function(n){return fmt2(n/1.21)+' € '+tx(UI.evnovat);};
 var fmt=function(n){return new Intl.NumberFormat(L==='es'?'es-ES':L==='ru'?'ru-RU':'en-GB').format(n);};
 
 function buildEv(body){
@@ -143,12 +146,12 @@ function buildEv(body){
   var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   out.innerHTML='<dl class="ev-sum"><div><dt>'+tx(UI.evcharger)+'</dt><dd>'+fmt(cur.p)+' €</dd></div><div><dt>'+tx(UI.evinst)+'</dt><dd>'+fmt(EV_LABOR)+' €</dd></div></dl>'
-   +'<div class="calc-total"><span>'+tx(UI.evtotal)+'</span><strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong></div>'
+   +'<div class="calc-total ev-total"><span>'+tx(UI.evtotal)+'</span><div><strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em></div></div>'
    +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
  var build=function(){list.innerHTML='';items().forEach(function(e){
    var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
    o.appendChild(thumb(e,56));var m=document.createElement('span');m.className='ev-m';var a=document.createElement('b');a.textContent=title(e);var d=document.createElement('small');d.textContent=tx(e.d);m.appendChild(a);m.appendChild(d);o.appendChild(m);
-   var pr=document.createElement('strong');pr.textContent=fmt(e.p)+' €';o.appendChild(pr);
+   var pr=document.createElement('span');pr.className='ev-p';var ps=document.createElement('strong');ps.textContent=fmt(e.p)+' €';var pn=document.createElement('small');pn.textContent=net(e.p);pr.appendChild(ps);pr.appendChild(pn);o.appendChild(pr);
    o.addEventListener('click',function(){cur=e;paint();close();upd();btn.focus();});list.appendChild(o);});};
  sP.addEventListener('change',function(){cur=null;close();sK.innerHTML='';opt(sK,'',tx(UI.choose));
   if(!sP.value){sK.disabled=true;btn.disabled=true;paint();upd();return;}
