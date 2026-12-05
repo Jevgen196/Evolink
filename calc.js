@@ -73,7 +73,7 @@ shelly:{
  [t('Sensores','Sensors','Датчики'),t('Puertas, movimiento, temperatura','Doors, motion, temperature','Двери, движение, температура')]
  ]}};
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
-var EV_RUN=[{m:10,x:{1:119.01,3:185.21}},{m:20,x:{1:158.68,3:246.94}},{m:40,x:{1:380.85,3:469.65}},{m:60,x:{1:559.15,3:692.35}}];
+var EV_RUN=[{m:10,x:{1:204.86,3:306.38}},{m:20,x:{1:261.7,3:392.35}},{m:40,x:{1:695.9,3:784.7}},{m:60,x:{1:1043.85,3:1177.05}}];
 var EV_BUY={'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
 var EV_PROT={1:128.58,3:380.43};
 var EV_NET={1:[400,400,450,450],3:[500,500,550,550]};
