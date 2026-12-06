@@ -35,6 +35,11 @@ var UI={
  vat:t('+ IVA','+ VAT','+ IVA'),
  note:t('Orientativo: el precio final lo confirmo por escrito antes de empezar. El desplazamiento se acuerda en el presupuesto.','Approximate: I confirm the final price in writing before starting. Travel is agreed in the quote.','Ориентир: окончательную цену подтверждаю письменно до начала работ. Выезд согласуется в расчёте.'),
  wa:t('Pedir este presupuesto por WhatsApp','Request this quote on WhatsApp','Запросить расчёт в WhatsApp'),
+ evhello:t('Hola, quiero un presupuesto para instalar un cargador de coche eléctrico.','Hello, I would like a quote to install an EV charger.','Здравствуйте, хочу расчёт на установку зарядки для электромобиля.'),
+ evsel:t('Mi selección en la web:','My selection on the website:','Мой выбор на сайте:'),
+ evloc:t('Localidad:','Town:','Населённый пункт:'),
+ evgar:t('Garaje: propio / comunitario','Garage: private / community','Гараж: свой / общий'),
+ evthx:t('Gracias.','Thank you.','Спасибо.'),
  hello:t('Hola, quiero presupuesto de','Hello, I would like a quote for','Здравствуйте, хочу расчёт:'),
  chosen:t('Elegido en la web','Selected on the website','Выбрано на сайте'),
  approx:t('Estimación web','Web estimate','Оценка на сайте')
@@ -161,7 +166,7 @@ function buildEv(body){
    return;}
   var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=evPrice(cur,+sD.value)+ox;
   var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur),tx(UI.evdist)+': '+dl(+sD.value)];if(ox)lines.push(tx(UI.evmeter));
-  var msg=tx(UI.hello)+' «'+tx(INFO.ev.h)+'».\n'+tx(UI.chosen)+':\n- '+lines.join('\n- ')+'\n'+tx(UI.approx)+': ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
+  var msg=tx(UI.evhello)+'\n\n*'+tx(UI.evsel)+'*\n• '+lines.join('\n• ')+'\n\n*'+tx(UI.approx)+':* ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')\n\n'+tx(UI.evloc)+' \n'+tx(UI.evgar)+'\n\n'+tx(UI.evthx);
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   pr.innerHTML='<strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em>';
   out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(UI.evmeter):'')+' + '+tx(UI.evinst)+'</p><p class="ev-note">'+runTxt()+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+'</span></label>':'')
