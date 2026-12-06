@@ -129,9 +129,9 @@ var fmt2=function(n){return new Intl.NumberFormat(L==='es'?'es-ES':L==='ru'?'ru-
 var net=function(n){return fmt2(n/1.21)+' € '+tx(UI.evnovat);};
 var fmt=function(n){return new Intl.NumberFormat(L==='es'?'es-ES':L==='ru'?'ru-RU':'en-GB').format(n);};
 
-var SK='evolink_ev';
-function ld(){try{return JSON.parse(sessionStorage.getItem(SK))||{};}catch(e){return {};}}
-function sv(o){try{var c=ld();for(var k in o)c[k]=o[k];sessionStorage.setItem(SK,JSON.stringify(c));}catch(e){}}
+function ld(id){try{return JSON.parse(sessionStorage.getItem('evolink_'+id))||{};}catch(e){return {};}}
+function sv(id,o){try{var c=ld(id);for(var k in o)c[k]=o[k];sessionStorage.setItem('evolink_'+id,JSON.stringify(c));}catch(e){}}
+function gs(k,v){try{if(v===undefined)return sessionStorage.getItem('evolink_'+k);if(v===null)sessionStorage.removeItem('evolink_'+k);else sessionStorage.setItem('evolink_'+k,v);}catch(e){return null;}}
 function buildEv(body){
  var box=document.createElement('div');box.className='ev-calc';
  var head=document.createElement('div');head.className='ev-head';var h=document.createElement('h4');h.textContent=tx(UI.evh);head.appendChild(h);var pr=document.createElement('div');pr.className='ev-price';pr.setAttribute('aria-live','polite');head.appendChild(pr);box.appendChild(head);
@@ -158,7 +158,7 @@ function buildEv(body){
  var close=function(){list.hidden=true;btn.setAttribute('aria-expanded','false');};
  var items=function(){return EV.filter(function(e){return String(e.ph)===sP.value&&e.g===sK.value;}).sort(function(a,b){var o=function(e){return e.b==='Huawei'?0:e.b==='V2C'?1:2;};return o(a)-o(b)||a.p-b.p;});};
  var upd=function(){
-  sv({p:sP.value,id:cur?cur.id:'',d:sD.value,o:optOn});
+  sv('ev',{p:sP.value,id:cur?cur.id:'',d:sD.value,o:optOn});
   if(!cur){
    if(sP.value){var mn=Math.min.apply(null,EV.filter(function(e){return String(e.ph)===sP.value;}).map(function(e){return evPrice(e,+sD.value);}));
     pr.innerHTML='<small class="ev-from">'+tx(UI.evfrom)+'</small><strong>≈ '+fmt(mn)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(mn)+'</em>';
@@ -188,7 +188,7 @@ function buildEv(body){
  btn.addEventListener('click',function(){var o=list.hidden;list.hidden=!o;btn.setAttribute('aria-expanded',String(o));});
  box.addEventListener('keydown',function(e){if(e.key==='Escape'&&!list.hidden){close();btn.focus();}});
  document.addEventListener('click',function(e){if(!lab.contains(e.target))close();});
- var S=ld();
+ var S=ld('ev');
  if(S.p){sP.value=S.p;sP.dispatchEvent(new Event('change'));
   if(S.d!==undefined&&EV_RUN[+S.d])sD.value=S.d;
   if(S.id){var f=EV.filter(function(e){return e.id===S.id&&String(e.ph)===S.p;})[0];if(f){cur=f;optOn=!!S.o&&!!f.opt;}}}
@@ -202,10 +202,11 @@ cards.forEach(function(d){
  d.querySelector('summary').textContent=tx(svc.id==='ev'?UI.evsum:(INFO_ONLY?UI.moreinfo:UI.summary));
  var body=d.querySelector('.calc-body'), sels=[];
  var pageMode=d.hasAttribute('data-page');
+ if(!pageMode){var S0=ld(svc.id);if(S0.open)d.open=true;
+  d.addEventListener('toggle',function(){sv(svc.id,{open:d.open});if(d.open)gs('last',svc.id);});
+  d.addEventListener('click',function(){gs('last',svc.id);});
+  if(gs('go')&&gs('last')===svc.id){var tg=d.closest('.service')||d;tg.style.scrollMarginTop='170px';var go=function(){setTimeout(function(){if(d.open){tg.scrollIntoView({block:'start'});}},60);};if(document.readyState==='complete')go();else window.addEventListener('load',go);}}
  if(svc.id==='ev'){buildEv(body);
-  var S0=ld();if(S0.open&&!pageMode)d.open=true;
-  if(!pageMode)d.addEventListener('toggle',function(){sv({open:d.open});});
-  if(S0.go){sv({go:false});if(d.open){var tg=d.closest('.service')||d;tg.style.scrollMarginTop='170px';setTimeout(function(){tg.scrollIntoView({block:'start'});},80);}}
   if(pageMode){d.open=true;return;}
   var lk=document.createElement('a');lk.className='ev-more';lk.href=({es:'cargador-coche-electrico/',en:'ev-charger-installation/',ru:'ustanovka-zaryadki-elektromobilya/'})[L];lk.textContent=tx(UI.evmore);body.appendChild(lk);return;}
  var inf=INFO[svc.id];
@@ -231,6 +232,7 @@ cards.forEach(function(d){
  var out=document.createElement('div'); out.className='calc-out'; body.appendChild(out);
  var note=document.createElement('p'); note.className='calc-note'; note.textContent=(svc.extra?tx(svc.extra)+' ':'')+tx(UI.note); body.appendChild(note);
  function upd(){
+  sv(svc.id,{v:sels.map(function(x){return x.value;})});
   var total=0,lines=[],any=false,missing=false;
   svc.fields.forEach(function(f,i){
    var v=sels[i].value;
@@ -245,7 +247,11 @@ cards.forEach(function(d){
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   out.innerHTML='<div class="calc-total"><span>'+tx(UI.est)+'</span><strong>≈ '+fmt(total)+' € <small>'+tx(UI.vat)+'</small></strong></div><a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';
  }
+ var SV=ld(svc.id).v;
+ if(SV&&SV.length===sels.length){sels.forEach(function(x,i){var keep=SV[i];x.value=keep;if(x.value!==keep)x.value=x.options.length?x.options[0].value:'';x.dispatchEvent(new Event('change'));});
+  sels.forEach(function(x,i){if(x.querySelector('option[value="'+SV[i]+'"]'))x.value=SV[i];});}
  upd();
 });
-document.querySelectorAll('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){sv({go:true});});});
+setTimeout(function(){gs('go',null);},1500);
+document.querySelectorAll('.lang-switch a').forEach(function(a){a.addEventListener('click',function(){gs('go','1');});});
 })();
