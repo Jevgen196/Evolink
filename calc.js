@@ -16,8 +16,6 @@ var UI={
  evcharger:t('Cargador','Charger','Зарядка'),
  evinst:t('Instalación y puesta en marcha','Installation and commissioning','Монтаж и запуск'),
 
- evopt:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),
- evmeter:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS'),
  evfrom:t('desde','from','от'),
  evrun:t('El precio incluye el cable y el tubo hasta {n} m, desde el cargador hasta la conexión en el contador o el cuadro general.','The price includes the cable and conduit up to {n} m, from the charger to the connection at the meter or main panel.','В цену включены кабель и труба до {n} м: от зарядки до подключения у счётчика или главного щитка.'),
  evdist:t('Distancia del cargador al cuadro o contador','Distance from charger to panel or meter','Расстояние от зарядки до щитка или счётчика'),
@@ -77,11 +75,13 @@ shelly:{
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
 var EV_RUN=[{m:10,c:{1:67.5,3:112.5},r:{1:137.36,3:193.88}},{m:20,c:{1:90.0,3:150.0},r:{1:171.7,3:242.35}},{m:40,c:{1:211.2,3:300.0},r:{1:484.7,3:484.7}},{m:60,c:{1:316.8,3:450.0},r:{1:727.05,3:727.05}}];
 var EV_MK={charger:1.05,mat:1.10,cable:2.20,work:500};
-var EV_BUY={'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
+var EV_BUY={'tesla-7':[499,0],'tesla-22':[499,0],'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
 var EV_PROT={1:128.58,3:380.43};
 var evPrice=function(e,i){var b=EV_BUY[e.id],ph=e.ph,R=EV_RUN[i];var v=b[0]*EV_MK.charger+(b[1]?0:EV_PROT[ph]*EV_MK.mat)+R.r[ph]*EV_MK.mat+R.c[ph]*EV_MK.cable+EV_MK.work;return Math.ceil(v/10-1e-9)*10-11;};
 var EV=[
- {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98},d:t('Manguera 5 m · conexión sencilla a inversores Fox ESS · app FoxSwitch · IP55 apto exterior','5 m cable · easy connection to Fox ESS inverters · FoxSwitch app · IP55 outdoor-ready','Кабель 5 м · лёгкое подключение к инверторам Fox ESS · приложение FoxSwitch · IP55 для установки на улице')},
+ {id:'tesla-7',b:'Tesla',m:'Wall Connector',ph:1,kw:'7,4',g:'7–7,4 kW',p:499,opt:{p:385,l:t('Añadir medidor dinámico Tesla (ajusta la carga a la potencia contratada, evita saltos del general)','Add Tesla dynamic power meter (adjusts charging to your contracted power, avoids main breaker trips)','Добавить динамический измеритель мощности Tesla (подстраивает зарядку под доступную мощность, не выбивает автомат)'),s:t('Medidor dinámico Tesla','Tesla dynamic meter','Динамический измеритель Tesla')},d:t('Manguera incluida · WiFi y app Tesla · diseño compacto · válido para cualquier coche eléctrico con conector tipo 2','Cable included · WiFi and Tesla app · compact design · works with any EV with a Type 2 connector','Кабель в комплекте · WiFi и приложение Tesla · компактный дизайн · подходит любому электромобилю с разъёмом Type 2')},
+ {id:'tesla-22',b:'Tesla',m:'Wall Connector',ph:3,kw:'22',g:'22 kW',p:499,d:t('Manguera incluida · WiFi y app Tesla · diseño compacto · válido para cualquier coche eléctrico con conector tipo 2','Cable included · WiFi and Tesla app · compact design · works with any EV with a Type 2 connector','Кабель в комплекте · WiFi и приложение Tesla · компактный дизайн · подходит любому электромобилю с разъёмом Type 2')},
+ {id:'fox-l07p',b:'Fox ESS',m:'L07P',ph:1,kw:'7,3',g:'7–7,4 kW',p:438,opt:{p:98,l:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),s:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS')},d:t('Manguera 5 m · conexión sencilla a inversores Fox ESS · app FoxSwitch · IP55 apto exterior','5 m cable · easy connection to Fox ESS inverters · FoxSwitch app · IP55 outdoor-ready','Кабель 5 м · лёгкое подключение к инверторам Fox ESS · приложение FoxSwitch · IP55 для установки на улице')},
  {id:'v2c-7',b:'V2C',m:'Trydan',ph:1,kw:'7,4',g:'7–7,4 kW',p:741,d:t('Manguera 5 m · protecciones integradas · se conecta a inversores Huawei, Fronius, SMA y más · hecho en España','5 m cable · built-in protections · connects to Huawei, Fronius, SMA and other inverters · made in Spain','Кабель 5 м · защиты встроены · подключается к инверторам Huawei, Fronius, SMA и другим · сделано в Испании')},
  {id:'v2c-22',b:'V2C',m:'Trydan',ph:3,kw:'22',g:'22 kW',p:984,d:t('Manguera 5 m · incluye cuadro de protecciones 40A · se conecta a inversores Huawei, Fronius, SMA y más · hecho en España','5 m cable · 40A protection board included · connects to Huawei, Fronius, SMA and other inverters · made in Spain','Кабель 5 м · щиток защит 40A в комплекте · подключается к инверторам Huawei, Fronius, SMA и другим · сделано в Испании')},
  {id:'huawei-7',b:'Huawei',m:'WiFi',ph:1,kw:'7,4',g:'7–7,4 kW',p:427,d:t('Conexión sencilla al inversor solar Huawei · carga con excedente solar · RFID y app FusionSolar · toma tipo 2, sin manguera','Easy connection to Huawei solar inverters · solar surplus charging · RFID and FusionSolar app · Type 2 socket, no cable','Лёгкое подключение к солнечному инвертору Huawei · зарядка от излишков солнца · RFID и приложение FusionSolar · розетка Type 2, без кабеля')},
@@ -148,7 +148,7 @@ function buildEv(body){
  var note=document.createElement('p');note.className='calc-note';note.textContent=tx(UI.evnote);box.appendChild(note);
  body.appendChild(box);
  var cur=null,optOn=false;
- var PHOTO=['huawei-7','huawei-22','fox-l07p','schneider-charge','policharger-7','policharger-22','simon-7','v2c-7','v2c-22'];var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+(PHOTO.indexOf(e.id)>-1?'.webp':'.svg');im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
+ var PHOTO=['tesla-7','tesla-22','huawei-7','huawei-22','fox-l07p','schneider-charge','policharger-7','policharger-22','simon-7','v2c-7','v2c-22'];var thumb=function(e,n){var im=document.createElement('img');im.src=BASE+'img/ev-'+e.id+(PHOTO.indexOf(e.id)>-1?'.webp':'.svg');im.alt='';im.width=n;im.height=n;im.loading='lazy';return im;};
  var KW=L==='ru'?'кВт':'kW';var title=function(e){return e.b+(e.m?' '+e.m:'')+' · '+e.kw+' '+KW;};
  var paint=function(){btn.innerHTML='';
   if(cur){btn.appendChild(thumb(cur,40));var s1=document.createElement('span');s1.className='ev-t';s1.textContent=title(cur);btn.appendChild(s1);}
@@ -165,11 +165,11 @@ function buildEv(body){
    else{pr.innerHTML='';out.innerHTML='<div class="calc-empty">'+tx(UI.empty)+'</div>';}
    return;}
   var ox=(optOn&&cur.opt)?cur.opt.p:0;var total=evPrice(cur,+sD.value)+ox;
-  var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur),tx(UI.evdist)+': '+dl(+sD.value)];if(ox)lines.push(tx(UI.evmeter));
+  var lines=[tx(UI.evph)+': '+tx(cur.ph===1?UI.ev1:UI.ev3),tx(UI.evcharger)+': '+title(cur),tx(UI.evdist)+': '+dl(+sD.value)];if(ox)lines.push(tx(cur.opt.s));
   var msg=tx(UI.evhello)+'\n\n*'+tx(UI.evsel)+'*\n• '+lines.join('\n• ')+'\n\n*'+tx(UI.approx)+':* ≈ '+fmt(total)+' € ('+tx(UI.evvat)+')';
   var href='https://wa.me/34671997560?text='+encodeURIComponent(msg);
   pr.innerHTML='<strong>≈ '+fmt(total)+' € <small>'+tx(UI.evvat)+'</small></strong><em>'+net(total)+'</em>';
-  out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(UI.evmeter):'')+' + '+tx(UI.evinst)+'</p><p class="ev-note">'+runTxt()+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(UI.evopt)+'</span></label>':'')
+  out.innerHTML='<p class="ev-incl">'+tx(UI.evcharger)+(ox?' + '+tx(cur.opt.s):'')+' + '+tx(UI.evinst)+'</p><p class="ev-note">'+runTxt()+'</p>'+(cur.opt?'<label class="ev-extra"><input type="checkbox" id="evopt"'+(optOn?' checked':'')+'><span>'+tx(cur.opt.l)+'</span></label>':'')
    +'<a class="cta-btn" target="_blank" rel="noopener" href="'+href+'">'+tx(UI.wa)+'</a>';};
  var build=function(){list.innerHTML='';items().forEach(function(e){
    var o=document.createElement('button');o.type='button';o.className='ev-opt';o.setAttribute('role','option');o.setAttribute('aria-selected',cur&&cur.id===e.id?'true':'false');
