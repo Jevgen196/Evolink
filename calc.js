@@ -15,7 +15,6 @@ var UI={
  evpick:t('Elige marca y modelo…','Choose brand and model…','Выберите марку и модель…'),
  evcharger:t('Cargador','Charger','Зарядка'),
  evinst:t('Instalación y puesta en marcha','Installation and commissioning','Монтаж и запуск'),
- evtotal:t('Total estimado','Estimated total','Итого (оценка)'),
 
  evopt:t('Añadir medidor Fox ESS SDM120CT (balanceo de carga y excedentes solares)','Add Fox ESS SDM120CT meter (load balancing and solar surplus)','Добавить счётчик Fox ESS SDM120CT (балансировка нагрузки и солнечные излишки)'),
  evmeter:t('Medidor Fox ESS','Fox ESS meter','Счётчик Fox ESS'),
