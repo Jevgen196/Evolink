@@ -50,6 +50,7 @@ var INFO={ev:{
  [t('Puesta en marcha','Commissioning','Запуск'),t('Ajuste de la corriente de carga, prueba con tu coche, documentación de la instalación y explicación de cómo usarla. Normalmente en una jornada','Charging current set, tested with your car, installation documents and a walkthrough. Usually done in one day','Настройка тока зарядки, проверка с вашим авто, документы и объяснение, как пользоваться. Обычно за один день')]
  ]},
 wifi:{
+ fig:{src:'img/wifi-armario-ejemplo.webp',w:720,h:960,cap:t('Ejemplo de armario de red ordenado (imagen ilustrativa, no es una instalación concreta)','Example of a tidy network cabinet (illustrative image, not a specific installation)','Пример аккуратного сетевого шкафа (иллюстрация, не конкретный объект)')},
  h:t('Qué instalamos','What we install','Что устанавливаем'),
  how:t('Antes de instalar revisamos la cobertura y proponemos dónde colocar cada equipo. La velocidad real depende de tu conexión a internet y de la vivienda.','Before installing we check coverage and suggest where each unit should go. Real speed depends on your internet connection and your property.','Перед установкой проверяем покрытие и предлагаем, где разместить каждое устройство. Реальная скорость зависит от вашего интернета и дома.'),
  items:[
@@ -215,6 +216,7 @@ cards.forEach(function(d){
    if(it[2]){li.className='has-img'+(Array.isArray(it[2])?' multi':'');var th=document.createElement('div');th.className='thumbs';[].concat(it[2]).forEach(function(src){var im=document.createElement('img');im.src=BASE+src;im.alt='';im.width=88;im.height=88;im.loading='lazy';th.appendChild(im);});li.appendChild(th);var dv=document.createElement('div');dv.appendChild(b);var sp=document.createElement('span');sp.textContent=tx(it[1]);dv.appendChild(sp);li.appendChild(dv);}
    else{li.appendChild(b);var d0=tx(it[1]);if(d0.length>1&&d0.charAt(1)===d0.charAt(1).toLowerCase()&&d0.charAt(0)!==d0.charAt(0).toLowerCase())d0=d0.charAt(0).toLowerCase()+d0.slice(1);li.appendChild(document.createTextNode(' — '+d0));}
    ul.appendChild(li);});ib.appendChild(ul);
+  if(inf.fig){var fg=document.createElement('figure');fg.className='calc-fig';var fi=document.createElement('img');fi.src=BASE+inf.fig.src;fi.alt=tx(inf.fig.cap);fi.width=inf.fig.w;fi.height=inf.fig.h;fi.loading='lazy';var fc=document.createElement('figcaption');fc.textContent=tx(inf.fig.cap);fg.appendChild(fi);fg.appendChild(fc);ib.appendChild(fg);}
   var p=document.createElement('p');p.textContent=tx(inf.how);ib.appendChild(p);body.appendChild(ib);}
  if(svc.id==='ev')return;
  (INFO_ONLY?[]:svc.fields).forEach(function(f,i){

@@ -190,3 +190,4 @@ details.calc[data-page]>summary{display:none}
  .theme-btn[data-on=dark] .tt-knob{transform:translateX(24px)}
  .main-nav{order:3}
 }
+.calc-fig{margin:14px 0 0}.calc-fig img{display:block;width:100%;max-width:360px;height:auto;border-radius:10px;border:1px solid var(--line)}.calc-fig figcaption{font-size:.78rem;color:var(--dim);margin-top:6px}
