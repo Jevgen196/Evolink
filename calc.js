@@ -74,7 +74,7 @@ shelly:{
  ]}};
 /* EV charger calculator. Client prices incl. IVA (charger = supplier price + margin). Edit numbers only; thumbnails are own schematic drawings (img/ev-*.svg). */
 var EV_RUN=[{m:10,c:{1:67.5,3:112.5},r:{1:58.05,3:81.61}},{m:20,c:{1:90.0,3:150.0},r:{1:106.75,3:150.38}},{m:40,c:{1:211.2,3:300.0},r:{1:292.75,3:292.75}},{m:60,c:{1:316.8,3:450.0},r:{1:435.12,3:435.12}}];
-var EV_MK={charger:1.05,mat:1.10,cable:2.20,work:500};
+var EV_MK={charger:1.05,mat:1.10,cable:2.20,work:600};
 var EV_BUY={'tesla-7':[499,0],'tesla-22':[499,0],'huawei-7':[407,0],'fox-l07p':[417.45,0],'policharger-7':[570,0],'schneider-charge':[665,0],'simon-7':[875,1],'v2c-7':[705.95,1],'huawei-22':[451,0],'policharger-22':[690,0],'v2c-22':[937.35,1]};
 var EV_PROT={1:128.58,3:380.43};
 var evPrice=function(e,i){var b=EV_BUY[e.id],ph=e.ph,R=EV_RUN[i];var v=b[0]*EV_MK.charger+(b[1]?0:EV_PROT[ph]*EV_MK.mat)+R.r[ph]*EV_MK.mat+R.c[ph]*EV_MK.cable+EV_MK.work;return Math.ceil(v/10-1e-9)*10-11;};
